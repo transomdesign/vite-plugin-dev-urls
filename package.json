@@ -1,0 +1,47 @@
+{
+  "name": "vite-plugin-dev-urls",
+  "version": "0.1.0",
+  "description": "Display custom development URLs in Vite after the dev server starts.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "dev-server",
+    "urls"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.9"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/transomdesign/vite-plugin-dev-urls.git"
+  },
+  "homepage": "https://github.com/transomdesign/vite-plugin-dev-urls#readme",
+  "bugs": {
+    "url": "https://github.com/transomdesign/vite-plugin-dev-urls/issues"
+  }
+}
