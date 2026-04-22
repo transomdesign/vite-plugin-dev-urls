@@ -22,37 +22,43 @@ VITE v8.0.9  ready in 419 ms
 ## Installation
 
 ```shell
-npm install -D vite-plugin-dev-urls
+npm i -D vite-plugin-dev-urls
+```
+
+Or
+
+```shell
+bun add -d vite-plugin-dev-urls
 ```
 
 ## Usage
 
 ```ts
-import { defineConfig } from 'vite'
-import { devUrlsPlugin } from 'vite-plugin-dev-urls'
+import { defineConfig } from "vite";
+import { devUrlsPlugin } from "vite-plugin-dev-urls";
 
 export default defineConfig({
   plugins: [
     devUrlsPlugin({
       urls: [
-        'https://example.ddev.site',
-        'https://example.ddev.site/admin'
+        "https://example.ddev.site",
+        "https://example.ddev.site/admin"
       ],
-      introMessage: '🌐 Multi-site dev URLs:',
-      label: 'HTTPS'
-    })
-  ]
-})
+      introMessage: "🌐 Multi-site dev URLs:",
+      label: "HTTPS",
+    }),
+  ],
+});
 ```
 
 ## Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `urls` | `string \| string[]` | — | A single URL or list of URLs to print. |
-| `introMessage` | `string` | `"Development URLs:"` | Label printed above the URL list. |
-| `delay` | `number` | `100` | Milliseconds to wait before printing, so URLs appear after Vite's startup output. |
-| `label` | `string` | `"URL"` | Short label printed before each URL. |
+| Option         | Type                 | Default               | Description                                                                       |
+| -------------- | -------------------- | --------------------- | --------------------------------------------------------------------------------- |
+| `urls`         | `string \| string[]` | —                     | A single URL or list of URLs to print.                                            |
+| `introMessage` | `string`             | `"Development URLs:"` | Label printed above the URL list.                                                 |
+| `delay`        | `number`             | `100`                 | Milliseconds to wait before printing, so URLs appear after Vite's startup output. |
+| `label`        | `string`             | `"URL"`               | Short label printed before each URL.                                              |
 
 ## Local Development
 
@@ -67,5 +73,3 @@ npm run build
 ```shell
 npm publish --access public
 ```
-
-
